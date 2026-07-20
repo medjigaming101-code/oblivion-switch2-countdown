@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Oblivion Remastered Launch Countdown</title>
+<style>
+body,html{margin:0;height:100%;overflow:hidden;background:#05010a;color:#f4e8bf;font-family:Trebuchet MS,sans-serif}
+#bg{position:fixed;inset:0;background:radial-gradient(circle,#4b1d00 0,#12070a 35%,#020203 100%)}
+#portal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:320px;height:320px;border-radius:50%;box-shadow:0 0 80px #ff7b00 inset,0 0 50px #ff9500;background:radial-gradient(circle,#ffb34722,#0000 65%)}
+.wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.timer{display:flex;gap:16px;flex-wrap:wrap}
+.card{background:#0008;border:1px solid #c9a64c;border-radius:12px;padding:18px;min-width:110px}
+.num{font-size:2.4rem;font-weight:bold}
+.btns a{display:inline-block;margin:8px;padding:10px 16px;border:1px solid #c9a64c;color:#f4e8bf;text-decoration:none}
+#news,#tips{margin-top:16px;max-width:700px}
+iframe{width:360px;height:420px;border:0;margin-top:15px}
+</style></head><body><div id=bg><div id=portal></div></div>
+<div class=wrap>
+<h1>The Elder Scrolls IV: Oblivion Remastered</h1><h2>Nintendo Switch 2 • Launch Countdown</h2>
+<div class=timer><div class=card><div id=d class=num></div>Days</div><div class=card><div id=h class=num></div>Hours</div><div class=card><div id=m class=num></div>Minutes</div><div class=card><div id=s class=num></div>Seconds</div></div>
+<div id=tips></div>
+<div id=news>News: Edit <code>news.json</code> later or replace this text with the latest updates.</div>
+<div class=btns>
+<a href="#">Official Website</a><a href="#">Watch Trailer</a><a href="#">Wishlist</a>
+</div>
+<p>Replace <b>VIDEO_ID</b> below with your scheduled YouTube livestream ID.</p>
+<iframe src="https://www.youtube.com/embed/VIDEO_ID"></iframe>
+</div>
+<script>
+const target=new Date("2026-08-11T00:00:00").getTime();
+const tips=["The gates stir...","Prepare your build.","Explore Cyrodiil.","Only a little longer.","Glory awaits!"];
+let i=0;setInterval(()=>tips&&(document.getElementById('tips').textContent=tips[i++%tips.length]),3500);
+function tick(){let t=Math.max(0,target-Date.now());d.textContent=Math.floor(t/864e5);h.textContent=Math.floor(t%864e5/36e5);m.textContent=Math.floor(t%36e5/6e4);s.textContent=Math.floor(t%6e4/1e3);if(!t){document.body.innerHTML='<div style="display:flex;height:100%;justify-content:center;align-items:center;font-size:4em;color:#ffd27f">NOW AVAILABLE!</div>';}}
+setInterval(tick,1000);tick();
+</script></body></html>
